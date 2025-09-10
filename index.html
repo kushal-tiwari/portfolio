@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kushal Tiwari– Data Scientist Portfolio</title>
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #6c63ff;
+      --secondary: #f8f8fc;
+      --accent: #ff6584;
+      --text: #22223b;
+      --muted: #9a8c98;
+      --card-bg: #fff;
+      --hero-gradient: linear-gradient(120deg, #6c63ff 60%, #ff6584 100%);
+      --nav-bg: #fff;
+      --footer-bg: #fff;
+      --border-color: #ececec;
+    }
+
+    [data-theme="dark"] {
+      --primary: #8b82ff;
+      --secondary: #0f0f23;
+      --accent: #ff6584;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --card-bg: #1e1e3f;
+      --hero-gradient: linear-gradient(120deg, #4c46b6 60%, #e5507a 100%);
+      --nav-bg: #1a1a35;
+      --footer-bg: #1a1a35;
+      --border-color: #2d2d5a;
+    }
+
+    * { 
+      box-sizing: border-box;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: 'Inter', Arial, sans-serif;
+      background: var(--secondary);
+      color: var(--text);
+      opacity: 0;
+      animation: fadeInPage 1s ease-out forwards;
+    }
+
+    /* Smooth Page Transition Fade-In */
+    @keyframes fadeInPage {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--card-bg);
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2em;
+      color: var(--primary);
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(108,99,255,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(108,99,255,0.3);
+      background: var(--primary);
+      color: var(--card-bg);
+    }
+
+    /* Hero Section with Animated Gradient Background */
+    .hero {
+      background: linear-gradient(-45deg, #6c63ff, #8b82ff, #ff6584, #e5507a);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      color: #fff;
+      padding: 80px 0 60px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating Particles */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: floatUp 15s infinite linear;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 1;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) scale(1);
+        opacity: 0;
+      }
+    }
+
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      border-radius: 50%;
+      opacity: 0.18;
+    }
+    .hero::before {
+      width: 450px;
+      height: 450px;
+      background: #fff;
+      top: -120px;
+      left: -120px;
+    }
+    .hero::after {
+      width: 300px;
+      height: 300px;
+      background: #ff6584;
+      bottom: -100px;
+      right: -100px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 5px solid #fff;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+      background: #fff;
+      object-fit: cover;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.13);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-size: 1em;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .hero h1 {
+      margin: 0 0 10px 0;
+      font-size: 2.8em;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .typing {
+      font-size: 1.3em;
+      color: #e0e7ff;
+      min-height: 30px;
+      margin-bottom: 18px;
+      font-family: 'Inter', monospace;
+      border-right: 2px solid #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      animation: typing 3s steps(30, end), blink-caret 0.75s step-end infinite;
+    }
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+    @keyframes blink-caret {
+      0%, 100% { border-color: transparent }
+      50% { border-color: #fff }
+    }
+
+    /* Interactive Social Icons with Floating Animation */
+    .hero .socials a {
+      color: #fff;
+      margin: 0 10px;
+      font-size: 1.5em;
+      transition: all 0.3s ease;
+      display: inline-block;
+      z-index: 1;
+      position: relative;
+    }
+    .hero .socials a:hover {
+      color: var(--accent);
+      transform: scale(1.15) translateY(-5px);
+      animation: socialFloat 2s ease-in-out infinite;
+    }
+
+    @keyframes socialFloat {
+      0%, 100% { transform: scale(1.15) translateY(-5px); }
+      50% { transform: scale(1.15) translateY(-10px); }
+    }
+
+    .cta-btn {
+      margin-top: 28px;
+      background: #fff;
+      color: var(--primary);
+      padding: 13px 40px;
+      border: none;
+      border-radius: 32px;
+      font-size: 1.15em;
+      font-weight: 700;
+      box-shadow: 0 2px 14px rgba(108,99,255,0.12);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .cta-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-2px) scale(1.04);
+    }
+    nav {
+      background: var(--nav-bg);
+      box-shadow: 0 2px 12px rgba(108,99,255,0.06);
+      padding: 0.5em 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    nav ul li {
+      display: inline-block;
+      margin: 0 18px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 1.1em;
+      transition: color 0.2s;
+      padding: 5px 0;
+      border-bottom: 2px solid transparent;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+    }
+    /* Section Divider */
+    .section-divider {
+      width: 100px;
+      height: 6px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 4px;
+      margin: 0 auto 36px auto;
+      opacity: 0.8;
+    }
+    main {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 18px;
+    }
+    section {
+      margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1), transform 0.8s cubic-bezier(0.4,0,0.2,1);
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 2em;
+      margin-bottom: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-align: left;
+    }
+    /* Cards Layout with Subtle Hover Glow */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(108,99,255,0.09);
+      padding: 32px 22px 22px 22px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 70px;
+      height: 70px;
+      background: var(--primary);
+      opacity: 0.09;
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    /* Subtle Card Hover Glow */
+    .card:hover {
+      transform: translateY(-8px) scale(1.035);
+      box-shadow: 0 10px 32px rgba(108,99,255,0.15), 
+                  0 0 30px rgba(108,99,255,0.1),
+                  inset 0 0 0 1px rgba(108,99,255,0.1);
+    }
+
+    [data-theme="dark"] .card:hover {
+      box-shadow: 0 10px 32px rgba(139,130,255,0.15), 
+                  0 0 30px rgba(139,130,255,0.1),
+                  inset 0 0 0 1px rgba(139,130,255,0.1);
+    }
+
+    .card .icon {
+      font-size: 2.3em;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+    .card h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.15em;
+      color: var(--text);
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1em;
+      position: relative;
+      z-index: 1;
+    }
+    /* About Section */
+    .about-text {
+      font-size: 1.18em;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 0;
+      background: var(--card-bg);
+      padding: 28px 30px;
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(108,99,255,0.06);
+    }
+    /* Contact Section */
+    .contact-links {
+      font-size: 1.15em;
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+    }
+    .contact-links a {
+      display: inline-block;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+      font-size: 1.1em;
+    }
+    .contact-links a:hover {
+      color: var(--accent);
+    }
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 0 20px 0;
+      background: var(--footer-bg);
+      color: var(--muted);
+      font-size: 1em;
+      border-top: 1px solid var(--border-color);
+      margin-top: 60px;
+      position: relative;
+    }
+    footer .footer-socials {
+      margin-bottom: 12px;
+    }
+    footer .footer-socials a {
+      color: var(--primary);
+      margin: 0 10px;
+      font-size: 1.3em;
+      transition: color 0.2s;
+    }
+    footer .footer-socials a:hover {
+      color: var(--accent);
+    }
+    @media (max-width: 700px) {
+      .hero { padding: 50px 0 28px 0; }
+      .hero img { width: 90px; height: 90px; }
+      h2 { font-size: 1.3em; }
+      main { padding: 0 7px; }
+      .card { padding: 18px 10px 16px 10px; }
+      .about-text { padding: 16px 8px; }
+      .contact-links { flex-direction: column; gap: 10px; }
+      .theme-toggle {
+        top: 15px;
+        right: 15px;
+        width: 45px;
+        height: 45px;
+        font-size: 1.1em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle Button -->
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+    <i class="fas fa-moon" id="theme-icon"></i>
+  </button>
+
+  <div class="hero">
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+    
+    <div class="hero-content">
+      <span class="badge">Aspiring Data Scientist</span>
+      <img src="profile.png" alt="Kushal Tiwari" />
+      <h1>Kushal Tiwari</h1>
+      <div class="typing" id="typing"></div>
+      <div class="socials">
+        <a href="https://github.com/kushal-tiwari" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/in/kushal-tiwari108" title="LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:kushal-tiwari@outlook.com" title="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+      <a class="cta-btn" href="resume.pdf" target="_blank"><i class="fas fa-download"></i> Download Resume</a>
+    </div>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#about" class="active">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certs">Certifications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <main>
+    <section id="about">
+      <div class="section-divider"></div>
+      <h2>About Me</h2>
+      <p class="about-text">
+        I'm Kushal Tiwari, an aspiring Data Scientist with a strong foundation from IIT Madras in Data Science. I specialize in machine learning, data analytics, and building end-to-end data solutions. Passionate about extracting insights from complex data, I'm driven to apply AI in fields like automotive technology and human-centered systems. I enjoy solving challenging problems and turning data into real-world impact.
+      </p>
+    </section>
+
+    <section id="skills">
+      <div class="section-divider"></div>
+      <h2>Skills</h2>
+      <div class="card-grid">
+        <div class="card">
+          <span class="icon"><i class="fab fa-python"></i></span>
+          <h3>Python & Libraries</h3>
+          <p>Pandas, NumPy, Scikit-learn, Scipy, TensorFlow, PyTorch</p>
+        </div>
+        <div class="card">
+          <span class="icon"><i class="fas fa-database"></i></span>
+          <h3>Data Engineering</h3>
+          <p>SQL, Google BigQuery, Data Warehousing</p>
+        </div>
+        <div class="card">
+          <span class="icon"><i class="fas fa-chart-line"></i></span>
+          <h3>Machine Learning</h3>
+          <p>Supervised Learning, Unsupervised Learning, Regression, Classification, Deep Learning, Computer Vision</p>
+        </div>
+        <div class="card">
+          <span class="icon"><i class="fas fa-chart-pie"></i></span>
+          <h3>Visualization</h3>
+          <p> Power BI, Matplotlib, Seaborn, Plotly</p>
+        </div>
+        <div class="card">
+          <span class="icon"><i class="fas fa-code"></i></span>
+          <h3>Software Development</h3>
+          <p>HTML, CSS, APIs, Flask, Git & Github</p>
+        </div>
+        <div class="card">
+          <span class="icon"><i class="fas fa-brain"></i></span>
+          <h3>Statistics & Math</h3>
+          <p>Descriptive Statistics, Probability, Inferential Statistics, Correlation, ANNOVA, Hypothesis Testing, Linear Algebra, Calculus</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="certs">
+      <div class="section-divider"></div>
+      <h2>Exams & Certifications</h2>
+      <div class="card-grid">
+        <div class="card">
+          <span class="icon"><i class="fas fa-certificate"></i></span>
+          <h3>Machine Learning & AI : Apis</h3>
+          <p>Google Cloud, 2024</p>
+        </div>
+        <div class="card">
+          <span class="icon"><i class="fas fa-certificate"></i></span>
+          <h3>Data Science Foundation</h3>
+          <p>IIT Madras, 2024</p>
+        </div>
+        <div class="card">
+          <span class="icon"><i class="fas fa-trophy"></i></span>
+          <h3>Python Bootcamp</h3>
+          <p>Udemy, 2025</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+  <div class="section-divider"></div>
+  <h2>Projects</h2>
+  <div class="card-grid">
+    <a href="https://github.com/yourusername/churn-prediction" target="_blank" style="text-decoration:none; color:inherit;">
+      <div class="card">
+        <span class="icon"><i class="fas fa-users"></i></span>
+        <h3>Data Analysis - BDM Capstone Project</h3>
+        <p>
+          Executed full-cycle data analysis Project: Analyzed data for ethnic fashion brand Adornia, performing EDA, time series forecasting, regression, customer segmentation, and Market Basket Analysis using Python, Machine Learning and Excel. Delivered strategic insights to boost sales and engagement.
+        </p>
+      </div>
+    </a>
+    <a href="https://github.com/yourusername/twitter-sentiment" target="_blank" style="text-decoration:none; color:inherit;">
+      <div class="card">
+        <span class="icon"><i class="fas fa-comment-dots"></i></span>
+        <h3>AI Compliance Metadata Extractor</h3>
+        <p>
+          AI-powered tool for extracting structured metadata from compliance policy documents (PDF or TXT) using Large Language Model.
+        </p>
+      </div>
+    </a>
+    <a href="https://github.com/yourusername/image-classification" target="_blank" style="text-decoration:none; color:inherit;">
+      <div class="card">
+        <span class="icon"><i class="fas fa-image"></i></span>
+        <h3>Human Pose Estimation - Computer Vision</h3>
+        <p>
+          Developing real-time pose estimation systems using deep learning (MediaPipe, PyTorch/TensorFlow) for diverse applications across automation, driver monitoring, healthcare, and human-activity understanding.
+        </p>
+      </div>
+    </a>
+  </div>
+</section>
+  <section id="contact">
+        <div class="section-divider"></div>
+        <h2>Contact</h2>
+        <div class="contact-links">
+          <a href="mailto:kushal-tiwari@outlook.com"><i class="fas fa-envelope"></i> kushal-tiwari@outlook.com</a>
+          <a href="https://linkedin.com/in/kushal-tiwari108" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          <a href="https://github.com/kushal-tiwari" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer>
+    <div class="footer-socials">
+      <a href="https://github.com/kushal-tiwari" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://linkedin.com/in/kushal-tiwari108" title="LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="mailto:kushal-tiwari@outlook.com" title="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+    &copy; 2025 Kushal Tiwari. Designed with <span style="color:var(--accent);font-size:1.2em;">&#10084;</span> for Data Science.
+  </footer>
+  <script>
+    // Create enhanced floating particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 35; // Increased from 15 to 35
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        // Random size between 4px and 20px (increased from 2-6px)
+        const size = Math.random() * 16 + 4;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        
+        // Add size classes for different visual effects
+        if (size > 15) {
+          particle.classList.add('large');
+        } else if (size > 10) {
+          particle.classList.add('medium');
+        }
+        
+        // Add animation variety
+        const animationType = Math.random();
+        if (animationType < 0.3) {
+          particle.classList.add('drift');
+        } else if (animationType < 0.6) {
+          particle.classList.add('pulse');
+        }
+        
+        // Random horizontal position
+        particle.style.left = Math.random() * 100 + '%';
+        
+        // Random animation delay (0-20 seconds for more variety)
+        particle.style.animationDelay = Math.random() * 20 + 's';
+        
+        // Random animation duration (10-18 seconds for more variety)
+        particle.style.animationDuration = (Math.random() * 8 + 10) + 's';
+        
+        particlesContainer.appendChild(particle);
+      }
+      
+      // Create additional background particles for depth
+      for (let i = 0; i < 20; i++) {
+        const bgParticle = document.createElement('div');
+        bgParticle.className = 'particle';
+        bgParticle.style.opacity = '0.1';
+        
+        // Larger background particles (8px to 25px)
+        const bgSize = Math.random() * 17 + 8;
+        bgParticle.style.width = bgSize + 'px';
+        bgParticle.style.height = bgSize + 'px';
+        
+        bgParticle.style.left = Math.random() * 100 + '%';
+        bgParticle.style.animationDelay = Math.random() * 25 + 's';
+        bgParticle.style.animationDuration = (Math.random() * 15 + 15) + 's';
+        
+        particlesContainer.appendChild(bgParticle);
+      }
+    }
+
+    // Theme Toggle Functionality
+    function toggleTheme() {
+      const body = document.body;
+      const themeIcon = document.getElementById('theme-icon');
+      
+      if (body.getAttribute('data-theme') === 'dark') {
+        body.removeAttribute('data-theme');
+        themeIcon.className = 'fas fa-moon';
+        // Note: localStorage removed for Claude.ai compatibility
+      } else {
+        body.setAttribute('data-theme', 'dark');
+        themeIcon.className = 'fas fa-sun';
+        // Note: localStorage removed for Claude.ai compatibility
+      }
+    }
+
+    // Load theme (simplified without localStorage)
+    function loadTheme() {
+      const body = document.body;
+      const themeIcon = document.getElementById('theme-icon');
+      // Default to light theme
+      body.removeAttribute('data-theme');
+      themeIcon.className = 'fas fa-moon';
+    }
+
+    // Typing effect for tagline
+    const tagline = "Turning Data into Actionable Insights.";
+    let i = 0;
+    function typeWriter() {
+      if (i <= tagline.length) {
+        document.getElementById('typing').innerHTML = tagline.substring(0, i);
+        i++;
+        setTimeout(typeWriter, 60);
+      }
+    }
+
+    // Initialize everything on load
+    window.onload = function() {
+      loadTheme();
+      createParticles();
+      typeWriter();
+      revealSections();
+    };
+
+    // Section reveal on scroll
+    const sections = document.querySelectorAll('main section');
+    function revealSections() {
+      const trigger = window.innerHeight * 0.92;
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < trigger) {
+          sec.classList.add('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', revealSections);
+
+    // Navigation active link
+    const navLinks = document.querySelectorAll('nav ul li a');
+    window.addEventListener('scroll', () => {
+      let fromTop = window.scrollY + 80;
+      navLinks.forEach(link => {
+        let section = document.querySelector(link.getAttribute('href'));
+        if (
+          section &&
+          section.offsetTop <= fromTop &&
+          section.offsetTop + section.offsetHeight > fromTop
+        ) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
